@@ -61,7 +61,7 @@ button.b:disabled{opacity:.6;cursor:wait}
 <label>كلمة السر</label><input class="t" dir="ltr" id="gPass" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="••••••••" onkeydown="if(event.key==='Enter')gateLogin()">
 <div class="err" id="gateErr"></div><button class="btn" id="gBtn" onclick="gateLogin()">دخول</button>
 <div class="foot2">لو نسيت بيانات الدخول، تواصل مع المدرس.</div></section>
-<section class="hide" id="home"><div class="hero"><h1>منصة امتحانات أكاديمية آينشتاين</h1><p>اختار الامتحان المطلوب، وبعدها اكتب اسمك وكود الدخول. بالتوفيق! 🎯</p><div class="stats"><div class="stat" id="statCount">…</div><div class="stat">تصحيح تلقائي</div><div class="stat">النتيجة فورًا</div><button class="rbtn" id="rfBtn" onclick="refreshHome()">↻ تحديث القائمة</button></div></div><div class="cards" id="examList"></div><div class="err" id="homeErr"></div><div class="foot2"><b>أكاديمية آينشتاين</b> · منصة الامتحانات الإلكترونية<br>لو عندك مشكلة في الدخول، تواصل مع المدرس.<br><a href="#" onclick="logout();return false" style="color:#C62828">تسجيل الخروج</a></div></section>
+<section class="hide" id="home"><div class="hero"><h1>منصة امتحانات أكاديمية آينشتاين</h1><div id="welcome" style="position:relative;z-index:1;font-size:19px;font-weight:800;margin:0 0 8px;color:#FFE08A"></div><p>اختار الامتحان المطلوب، وبعدها اكتب اسمك وكود الدخول. بالتوفيق! 🎯</p><div class="stats"><div class="stat" id="statCount">…</div><div class="stat">تصحيح تلقائي</div><div class="stat">النتيجة فورًا</div><button class="rbtn" id="rfBtn" onclick="refreshHome()">↻ تحديث القائمة</button></div></div><div class="cards" id="examList"></div><div class="err" id="homeErr"></div><div class="foot2"><b>أكاديمية آينشتاين</b> · منصة الامتحانات الإلكترونية<br>لو عندك مشكلة في الدخول، تواصل مع المدرس.<br><a href="#" onclick="logout();return false" style="color:#C62828">تسجيل الخروج</a></div></section>
 <section class="card hide" id="login"><h1 id="examTitle">جارٍ التحميل...</h1><p class="sub" id="examDesc">بيتم تحميل بيانات الامتحان.</p>
 <label class="f">الاسم الكامل</label><input id="name" class="t" placeholder="مثال: أحمد محمد">
 <label class="f">كود الدخول</label><input id="code" class="t" placeholder="ـــ" dir="ltr" style="text-align:right">
@@ -261,7 +261,7 @@ async function boot(){
   if(!sessGet()){return}
   const id=new URLSearchParams(location.search).get('exam');
   if(!id){
-    $('home').classList.remove('hide');$('pill').textContent='منصة الامتحانات';document.title='منصة امتحانات أكاديمية آينشتاين';
+    $('home').classList.remove('hide');{const sw=sessGet();$('welcome').textContent=(sw&&sw.name)?'أهلاً يا '+sw.name+'، بالتوفيق إن شاء الله 🌟':''}$('pill').textContent='منصة الامتحانات';document.title='منصة امتحانات أكاديمية آينشتاين';
     try{
       const c=await (await fetch('exams/catalog.json')).json();
       const sx=sessGet();const al=sx&&sx.exams?sx.exams.map(String):null;const list=(c.exams||[]).filter(e=>e.available!==false&&(!al||al.indexOf(String(e.id).toLowerCase())>=0));
