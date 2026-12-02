@@ -296,5 +296,8 @@ async function boot(){
   if(location.hash==='#demo-result'){studentName='أحمد محمد';studentCode='DEMO-1';showExam();Q.forEach((q,i)=>{if(q.type==="text")return;if(i<8)document.querySelector('input[name=q'+i+'][value="0"]').checked=true;else document.querySelector('input[name=q'+i+'][value="1"]').checked=true});upd();submitExam()}
 }
 boot();
-if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+var BUILD='v10';
+function chkVer(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==BUILD){var ex=$('exam');var inExam=ex&&!ex.classList.contains('hide');if(!inExam){if('caches'in window)caches.keys().then(function(k){k.forEach(function(x){caches.delete(x)})});location.reload()}}}).catch(function(){})}
+chkVer();document.addEventListener('visibilitychange',function(){if(!document.hidden)chkVer()});setInterval(chkVer,120000);
+if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}
 </script></body></html>
