@@ -185,7 +185,7 @@ async function start(){
   }
   studentName=n;studentCode=c;showExam()
 }
-function showExam(){$('hdrOut').classList.remove('on');clearInterval(hbT);hbT=setInterval(hb,20000);$('login').classList.add('hide');$('exam').classList.remove('hide');$('who').textContent=studentName;$('pill').textContent='جارٍ الامتحان';
+function showExam0(){$('hdrOut').classList.remove('on');clearInterval(hbT);hbT=setInterval(hb,20000);$('login').classList.add('hide');$('exam').classList.remove('hide');$('who').textContent=studentName;$('pill').textContent='جارٍ الامتحان';
 $('qs').innerHTML=Q.map((q,i)=>{
   let h='<div class="q">';
   if(q.passage)h+='<div class="passage">'+q.passage+'</div>';
@@ -237,7 +237,7 @@ async function submitExam(){
   $('lv').innerHTML='<div class="lvl">'+lv+'</div>';
   $('nm').innerHTML=studentName+' · المستوى المتوقع <b dir="ltr">'+lv+'</b> · <span dir="ltr">'+p+'%</span>';
   if(HAS_WRITTEN)$('writtenNote').classList.remove('hide');
-  $('rev').innerHTML=h;window.scrollTo(0,0)}
+  $('rev').innerHTML=h;topAll()}
 function sessGet(){try{return JSON.parse(sessionStorage.getItem("eaSess")||"null")}catch(x){return null}}
 function sessSet(s){try{if(s)sessionStorage.setItem("eaSess",JSON.stringify(s));else sessionStorage.removeItem("eaSess")}catch(x){}}
 function showGate(msg){$("hdrOut").classList.remove("on");
@@ -298,7 +298,12 @@ async function boot(){
   if(location.hash==='#demo-result'){studentName='أحمد محمد';studentCode='DEMO-1';showExam();Q.forEach((q,i)=>{if(q.type==="text")return;if(i<8)document.querySelector('input[name=q'+i+'][value="0"]').checked=true;else document.querySelector('input[name=q'+i+'][value="1"]').checked=true});upd();submitExam()}
 }
 boot();
-var BUILD='v11';
+var BUILD='v12';
+try{history.scrollRestoration='manual'}catch(e){}
+function topNow(){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}
+function topAll(){topNow();requestAnimationFrame(topNow);[50,150,400,900].forEach(function(t){setTimeout(topNow,t)})}
+function showExam(){showExam0();topAll()}
+
 function chkVer(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==BUILD){var ex=$('exam');var inExam=ex&&!ex.classList.contains('hide');if(!inExam){if('caches'in window)caches.keys().then(function(k){k.forEach(function(x){caches.delete(x)})});location.reload()}}}).catch(function(){})}
 chkVer();document.addEventListener('visibilitychange',function(){if(!document.hidden)chkVer()});setInterval(chkVer,120000);
 if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}
