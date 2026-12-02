@@ -3,7 +3,7 @@
  "title": "Deutsch A1 – Lesen & Grammatik",
  "pill": "A1",
  "desc": "امتحان Deutsch A1: قراءة وقواعد",
- "hint": "الأسئلة الكتابية (تصريف الأفعال) بيصححها المدرس. قسم الاستماع هيتضاف لاحقًا.",
+ "hint": "الأسئلة الكتابية وأسئلة الاستماع والكتابة بيصححها المدرس. الصوت بتاع الاستماع هيتضاف لاحقًا.",
  "levels": [
   [
    28,
@@ -706,6 +706,60 @@
     "habt / bekommen"
    ],
    "type": "mc"
+  },
+  {
+   "n": 75,
+   "text": "1. Was trinkt Julian? a) einen Cappuccino  b) einen Kaffee  c) einen Orangensaft",
+   "type": "text",
+   "passage": "<b>Hören – Teil 1:</b> Was ist richtig? Wählen Sie a, b oder c. Sie hören jeden Text zweimal. (Audio kommt später. Schreiben Sie den Buchstaben a, b oder c.)"
+  },
+  {
+   "n": 76,
+   "text": "2. Wie teuer ist der Küchenschrank? a) 29 Euro  b) 89 Euro  c) 98 Euro",
+   "type": "text"
+  },
+  {
+   "n": 77,
+   "text": "3. Wo war Frau Schmitz? a) in Neustadt  b) in Bern  c) in Berlin",
+   "type": "text"
+  },
+  {
+   "n": 78,
+   "text": "4. Die Studenten haben heute keine Hausaufgabe.",
+   "type": "text",
+   "passage": "<b>Hören – Teil 2:</b> Richtig oder falsch? Sie hören jeden Text einmal. (Audio kommt später. Schreiben Sie Richtig oder Falsch.)"
+  },
+  {
+   "n": 79,
+   "text": "5. Die Studentin heißt Anja und lebt im Studentenwohnheim.",
+   "type": "text"
+  },
+  {
+   "n": 80,
+   "text": "6. Salzburg liegt im Westen von Österreich.",
+   "type": "text"
+  },
+  {
+   "n": 81,
+   "text": "7. Die Vorwahl ist: a) 02318  b) 03281  c) 02381",
+   "type": "text",
+   "passage": "<b>Hören – Teil 3:</b> Was ist richtig? Wählen Sie a, b oder c. Sie hören jeden Text zweimal. (Audio kommt später. Schreiben Sie den Buchstaben.)"
+  },
+  {
+   "n": 82,
+   "text": "8. Die Nummer ist: a) 0171 853 87 89  b) 0173 853 87 89  c) 0173 853 87 80",
+   "type": "text"
+  },
+  {
+   "n": 83,
+   "text": "9. Die Nummer ist: a) 62 55 89 78  b) 62 55 89 79  c) 63 55 78 79",
+   "type": "text"
+  },
+  {
+   "n": 84,
+   "text": "Schreiben: Schreiben Sie hier Ihren Text. (Das Thema gibt der Lehrer vor.)",
+   "type": "text",
+   "passage": "<b>Schreiben Teil</b>"
   }
  ]
 }
