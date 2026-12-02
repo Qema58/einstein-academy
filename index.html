@@ -229,7 +229,7 @@ async function submitExam(){
   Q.forEach((q,i)=>{const a=answers[i];
     if(q.type==="text"){h+='<div class="rv wr"><b>'+q.n+'. '+q.text+'</b><span>إجابة كتابية — تُصحح بواسطة المدرس</span></div>';return}
     if(marks[i]===true){h+='<div class="rv ok"><b>'+q.n+'. '+q.text+'</b><span class="c">✓ '+q.options[a]+'</span></div>'}
-    else{h+='<div class="rv bad"><b>'+q.n+'. '+q.text+'</b>'+(a>=0?'<span class="w">✗ إجابتك: '+q.options[a]+'</span>':'<span class="w">لم تُجب</span>')+'</div>'}});
+    else{h+='<div class="rv bad"><b>'+q.n+'. '+q.text+'</b>'+(a>=0?'<span class="w">✗ إجابتك: '+q.options[a]+'</span><br>':'<span class="w">لم تُجب</span><br>')+(r.correct&&r.correct[i]!=null?'<span class="c">✓ الصحيح: '+q.options[r.correct[i]]+'</span>':'')+'</div>'}});
   $('exam').classList.add('hide');$('res').classList.remove('hide');$('pill').textContent='تم التسليم';
   const p=Math.round(s/of*100);$('ring').style.setProperty('--p',p);
   $('sc').innerHTML='<span dir="ltr">'+s+' / '+of+'</span>';
